@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><div><h1>Lead Saver</h1><p>Apne contacts, ek jagah</p></div><span id="count">0</span></header>
+<nav><button id="tabSave" class="on">Save</button><button id="tabList">Meri list</button></nav>
+<section id="save">
+  <p id="site" class="badge">Page check ho raha hai...</p>
+  <form id="form">
+    <label>Naam<input id="name" required maxlength="100"></label>
+    <label>Profile link<input id="url" type="url" required></label>
+    <button type="button" id="find" class="ghost" hidden>Work email dhoondho (ContactOut)</button>
+    <details id="keyBox"><summary>ContactOut API key</summary><input id="key" type="password" autocomplete="off" aria-label="ContactOut API key"><button type="button" id="saveKey" class="ghost">Key save karo</button></details>
+    <div class="two"><label>Email<input id="email" type="email"></label><label>Phone<input id="phone" type="tel"></label></div>
+    <label>Status<select id="status"><option>Naya</option><option>Baat hui</option><option>Follow-up</option><option>Ho gaya</option></select></label>
+    <label>Notes<textarea id="notes" rows="3" maxlength="500"></textarea></label>
+    <label>Unki problem<input id="problem" maxlength="150" placeholder="jaise: website se leads nahi aa rahi"></label>
+    <label>Aapka solution<input id="solution" maxlength="150" placeholder="jaise: landing page sudharna"></label>
+    <button type="button" id="write" class="ghost">Message likho</button>
+    <div id="draftBox" hidden><textarea id="draft" rows="5" aria-label="Message draft"></textarea><button type="button" id="copy" class="ghost">Message copy karo</button></div>
+    <button class="primary">Save karo</button>
+  </form>
+</section>
+<section id="list" hidden>
+  <input id="search" placeholder="Naam ya notes dhoondho">
+  <div id="items"></div>
+  <button id="export" class="ghost">CSV download</button>
+</section>
+<p id="msg" role="status"></p>
+<script src="popup.js"></script>
+</body></html>
